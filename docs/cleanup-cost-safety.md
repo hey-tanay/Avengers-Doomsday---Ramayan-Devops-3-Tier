@@ -14,4 +14,4 @@ export TF_VAR_db_password='<strong-password>'
 bash scripts/11-cleanup.sh
 ```
 
-Then terminate dev/Jenkins EC2, empty/delete the S3 state bucket including versions, delete lab keys and check Billing/Cost Explorer.
+The script offers to empty (including versions) and delete the state bucket. Then terminate dev/Jenkins EC2, delete lab keys and check Billing/Cost Explorer.

@@ -6,7 +6,7 @@
 - [ ] SSH 22 from My IP only
 - [ ] Instance Running, status checks 2/2
 
-## S3 state bucket
+## S3 state bucket (created automatically by the scripts — just verify)
 - [ ] Versioning Enabled
 - [ ] Encryption AES256
 - [ ] Block public access On

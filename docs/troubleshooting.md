@@ -13,6 +13,7 @@
 | ALB 503 | No healthy targets, ECS tasks not running |
 | ECS cannot connect RDS | SG references, DB endpoint, password secret |
 | Health check fails | `/health`, port 3000, grace period |
+| `InvalidBucketName` on init | Old placeholder backend: use this version, run `bash scripts/03-terraform-plan-ecr.sh` (auto-creates bucket) |
 | Terraform state lock | Another apply running, S3 lockfile |
 | Terraform destroy fails | Dependencies, deletion protection, non-empty resources |
 | Deployment slow | ECS events, health checks, image pull, RDS readiness |

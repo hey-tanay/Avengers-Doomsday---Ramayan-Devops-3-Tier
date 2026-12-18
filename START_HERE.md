@@ -42,11 +42,10 @@ git remote add origin https://github.com/YOUR_USERNAME/tanay-gaikwad-3tier.git
 git push -u origin main
 ```
 
-## 6️⃣ Terraform state bucket
-```bash
-bash scripts/02-create-tfstate-bucket.sh
-# Replace <account-id> in terraform/versions.tf
-```
+## 6️⃣ Terraform state bucket — fully automatic
+No manual S3 bucket creation and no editing of `versions.tf`.
+Scripts 03, 05 and 11 create `cm-tfstate-<your-account-id>-ap-south-1` themselves (versioned, encrypted, private) and run `terraform init` against it.
+Optional pre-check: `bash scripts/02-create-tfstate-bucket.sh`
 
 ## 7️⃣ Terraform plan and create ECR
 ```bash
@@ -94,4 +93,4 @@ bash scripts/10-rollback.sh
 export TF_VAR_db_password='<strong-password>'
 bash scripts/11-cleanup.sh
 ```
-Then terminate EC2 instances, delete the S3 state bucket and check Billing.
+The script offers to delete the state bucket too. Then terminate EC2 instances and check Billing.

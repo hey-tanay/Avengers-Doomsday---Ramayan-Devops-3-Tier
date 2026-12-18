@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")/../terraform"
+source "$(dirname "$0")/lib/tf-backend.sh"
 : "${TF_VAR_db_password:?Set TF_VAR_db_password first}"
+tf_init                      # creates the S3 state bucket automatically if missing
+cd "$TF_DIR"
 terraform fmt -recursive
-terraform init
 terraform validate
 terraform plan
 read -r -p "Create only the ECR repository now? Type yes: " ANSWER
